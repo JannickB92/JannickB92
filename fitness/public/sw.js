@@ -1,5 +1,5 @@
 // Service worker: app shell offline-first, exercise images cached on first view, API always network.
-const VERSION = 'fit-v1.2.0';
+const VERSION = 'fit-v1.3.0';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'data/exercises.json',
   'js/app.js', 'js/ui.js', 'js/api.js', 'js/store.js', 'js/generator.js', 'js/timer.js', 'js/chart.js', 'js/components.js',

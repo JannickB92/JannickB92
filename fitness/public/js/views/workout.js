@@ -1,6 +1,6 @@
 // The active workout: log sets, see last time, automatic rest timer, supersets, timed sets.
 import { h, icon, iconBtn, sheet, toast, fmtDuration, fmtKg, fmtDate, parseNum, uid, confirmDialog, chips, empty, mount } from '../ui.js';
-import { S, exercise, saveActive, suggest, lastPerformance, workoutVolume, workoutPRs } from '../store.js';
+import { S, exercise, weightUnit, saveActive, suggest, lastPerformance, workoutVolume, workoutPRs } from '../store.js';
 import { queue, errorMessage } from '../api.js';
 import { exThumb, exerciseInfo, exTipsInline, pickExercise, plateSheet } from '../components.js';
 import { startTimer, stopTimer, keepAwake, unlockAudio } from '../timer.js';
@@ -170,7 +170,7 @@ export function workoutView(root) {
       type: 'text',
       inputMode: decimal ? 'decimal' : 'numeric',
       value: field === 'w' ? fmtKg(set.w) : set[field] ?? '',
-      placeholder: field === 'w' ? (ex.inc ? 'kg' : '—') : timed ? 's' : 'reps',
+      placeholder: field === 'w' ? (weightUnit(ex)?.short || '—') : timed ? 's' : 'reps',
       'aria-label': `${label} set ${j + 1}`,
       'data-f': field,
       onfocus: (e) => e.target.select(),
@@ -210,7 +210,8 @@ export function workoutView(root) {
         h('button.b-thumb', { type: 'button', 'aria-label': 'Uitleg', onclick: () => exerciseInfo(ex.id) }, exThumb(ex)),
         h('div.grow',
           h('button.ex-name', { type: 'button', onclick: () => exerciseInfo(ex.id) }, ex.name),
-          h('div.small.muted', `${it.sets.length} × ${ex.type === 'time' ? it.target + ' s' : it.target}${it.rest ? ' · rust ' + it.rest + ' s' : ''}`)),
+          h('div.small.muted', `${it.sets.length} × ${ex.type === 'time' ? it.target + ' s' : it.target}${it.rest ? ' · rust ' + it.rest + ' s' : ''}`),
+          weightUnit(ex) ? h('div.small.unit-hint', 'kg: ' + weightUnit(ex).long) : null),
         iconBtn('more', 'Opties', () => itemMenu(i))),
       S.settings.showTips ? exTipsInline(ex) : null,
       lastText ? h('p.last-time', icon('timer'), ` Vorige keer (${fmtDate(last.date, false)}): ${lastText}`, it.note ? h('span.badge.up', it.note) : null) : h('p.last-time.muted', 'Eerste keer: kies een gewicht waarmee je de reps net haalt.'),

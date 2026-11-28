@@ -433,3 +433,5 @@ body.auth { display: grid; place-items: center; min-height: 100vh; }
 .prompt-box { font-family: ui-monospace, monospace; font-size: .8rem; margin-top: .5rem; }
 .ok-text { color: var(--accent); display: flex; align-items: center; gap: .3rem; }
 .section-title { margin: 1.5rem 0 .25rem; font-size: 1.15rem; }
+
+.unit-hint { color: var(--accent); font-weight: 600; }

@@ -1,6 +1,6 @@
 // Reusable UI pieces: exercise thumbnail, info sheet, picker and plate calculator.
 import { h, sheet, chips, icon, fmtKg, mount } from './ui.js';
-import { S, exercise, allExercises, imageUrl, MUSCLES, EQUIPMENT, PATTERNS, bests } from './store.js';
+import { S, exercise, weightUnit, allExercises, imageUrl, MUSCLES, EQUIPMENT, PATTERNS, bests } from './store.js';
 
 export function exThumb(ex, cls = '') {
   const url = imageUrl(ex, 0);
@@ -62,6 +62,7 @@ export function exerciseInfo(exId) {
   const content = [
     exAnimation(ex),
     exMeta(ex),
+    weightUnit(ex) ? h('p.small.unit-hint', 'Gewicht invullen als: ' + weightUnit(ex).long) : null,
     ex.tips?.length ? h('ol.tips', ex.tips.map((t) => h('li', t))) : h('p.muted', 'Geen tips toegevoegd.'),
     ex.link ? h('p', h('a', { href: ex.link, target: '_blank', rel: 'noopener noreferrer' }, 'Bekijk uitleg (video/link)')) : null,
     b.weight || b.reps || b.seconds

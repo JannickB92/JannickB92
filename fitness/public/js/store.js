@@ -78,6 +78,22 @@ export function exercise(id) {
   return S.byId[id] || { id, name: id, pattern: 'other', muscles: [], equip: [], type: 'reps', reps: 10, rest: 90, inc: 2.5, tips: [], missing: true };
 }
 
+/**
+ * What the weight field means for an exercise, so it is always logged the same way.
+ * Barbell: total including the bar. Dumbbells/kettlebells: per arm (or one weight).
+ * Pull-up bar / dips: added weight on top of bodyweight. Machine / cable: the stack.
+ */
+export function weightUnit(ex) {
+  const eq = ex.equip || [];
+  if (!ex.inc && !ex.custom) return null;
+  if (eq.includes('barbell')) return { short: 'kg totaal', long: 'totaal incl. stang' };
+  if (ex.load === 'single') return { short: 'kg', long: '1 gewicht' };
+  if (eq[0] === 'dumbbell' || eq[0] === 'kettlebell') return { short: 'kg/arm', long: 'per arm' };
+  if (eq[0] === 'bar') return { short: '+kg', long: 'extra, bovenop lichaam' };
+  if (eq[0] === 'bodyweight') return null;
+  return { short: 'kg', long: 'stand machine' };
+}
+
 export function imageUrl(ex, i = 0) {
   return ex.custom || ex.missing ? null : `img/ex/${ex.id}/${i}.jpg`;
 }
