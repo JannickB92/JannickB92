@@ -24,6 +24,7 @@ export function settingsView(root) {
       toggle('Rusttimer automatisch starten na een set', st().autoRest, (v) => save({ autoRest: v })),
       toggle('Geluid', st().sound, (v) => { unlockAudio(); save({ sound: v }); }),
       toggle('Trillen', st().vibrate, (v) => save({ vibrate: v })),
+      toggle('Korte uitleg tonen tijdens de training', st().showTips !== false, (v) => save({ showTips: v })),
       toggle('Warming-up toevoegen', st().warmup, (v) => save({ warmup: v })),
       toggle('Cooling-down (stretchen) toevoegen', st().cooldown, (v) => save({ cooldown: v })),
       h('div.field-row', h('span', 'Gewicht halterstang'), stepper(st().barWeight, { min: 0, max: 30, step: 2.5, fmt: (v) => fmtKg(v) + ' kg', onChange: (v) => save({ barWeight: v }) })),

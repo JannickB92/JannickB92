@@ -2,7 +2,7 @@
 import { h, icon, iconBtn, sheet, toast, fmtDuration, fmtKg, fmtDate, parseNum, uid, confirmDialog, chips, empty, mount } from '../ui.js';
 import { S, exercise, saveActive, suggest, lastPerformance, workoutVolume, workoutPRs } from '../store.js';
 import { queue, errorMessage } from '../api.js';
-import { exThumb, exerciseInfo, pickExercise, plateSheet } from '../components.js';
+import { exThumb, exerciseInfo, exTipsInline, pickExercise, plateSheet } from '../components.js';
 import { startTimer, stopTimer, keepAwake, unlockAudio } from '../timer.js';
 import { go, refresh } from '../app.js';
 
@@ -212,6 +212,7 @@ export function workoutView(root) {
           h('button.ex-name', { type: 'button', onclick: () => exerciseInfo(ex.id) }, ex.name),
           h('div.small.muted', `${it.sets.length} × ${ex.type === 'time' ? it.target + ' s' : it.target}${it.rest ? ' · rust ' + it.rest + ' s' : ''}`)),
         iconBtn('more', 'Opties', () => itemMenu(i))),
+      S.settings.showTips ? exTipsInline(ex) : null,
       lastText ? h('p.last-time', icon('timer'), ` Vorige keer (${fmtDate(last.date, false)}): ${lastText}`, it.note ? h('span.badge.up', it.note) : null) : h('p.last-time.muted', 'Eerste keer: kies een gewicht waarmee je de reps net haalt.'),
       sets);
     cards[i] = card;

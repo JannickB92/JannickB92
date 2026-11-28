@@ -28,6 +28,7 @@ export const DEFAULT_SETTINGS = {
   minutes: 45,
   focus: 'auto',
   autoRest: true,
+  showTips: true,
   sound: true,
   vibrate: true,
   warmup: true,

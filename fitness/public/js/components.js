@@ -24,6 +24,32 @@ export function exAnimation(ex) {
   return wrap;
 }
 
+/**
+ * Short instruction for during training: the first tip is visible,
+ * the rest (and a link to full info) expands on tap.
+ */
+export function exTipsInline(ex) {
+  const tips = ex.tips || [];
+  if (!tips.length) return null;
+  const rest = h('ol.tips.inline-rest', { start: 2, hidden: true }, tips.slice(1).map((t) => h('li', t)));
+  const more = tips.length > 1 ? h('button.link-btn', {
+    type: 'button',
+    'aria-expanded': 'false',
+    onclick: () => {
+      const open = rest.hidden;
+      rest.hidden = !open;
+      wrap.classList.toggle('open', open);
+      more.setAttribute('aria-expanded', String(open));
+      more.textContent = open ? 'Minder' : `Meer tips (${tips.length - 1})`;
+    },
+  }, `Meer tips (${tips.length - 1})`) : null;
+  const wrap = h('div.tip-inline',
+    h('p.tip-first', icon('info'), h('span', tips[0])),
+    rest,
+    more);
+  return wrap;
+}
+
 export function exMeta(ex) {
   return h('div.tags',
     (ex.muscles || []).map((m, i) => h('span.tag' + (i === 0 ? '.primary' : ''), MUSCLES[m] || m)),
